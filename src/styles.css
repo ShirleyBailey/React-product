@@ -91,6 +91,13 @@ input {
   margin-bottom: 12px;
 }
 
+.card-subtitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5563;
+  padding: 8px 4px 4px;
+}
+
 .card-error {
   margin-bottom: 8px;
   padding: 8px 10px;
@@ -160,6 +167,22 @@ input {
   color: #9ca3af;
 }
 
+.icon-button-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+.icon-button-ghost {
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  padding: 4px 9px;
+  background-color: #ffffff;
+  color: #4b5563;
+}
+
 .table-wrapper {
   border-radius: 14px;
   border: 1px solid #e5e7eb;
@@ -193,13 +216,29 @@ input {
   background-color: #f9fafb;
 }
 
+.table-row {
+  cursor: default;
+}
+
 .table-cell-checkbox {
-  width: 40px;
+  width: 80px;
 }
 
 .table-cell-actions {
-  width: 40px;
+  width: 120px;
   text-align: right;
+}
+
+.table-cell-name {
+  min-width: 220px;
+}
+
+.table-cell-vendor {
+  min-width: 140px;
+}
+
+.table-cell-sku {
+  min-width: 140px;
 }
 
 .table-sort-button {
@@ -227,6 +266,29 @@ input {
   color: #6b7280;
 }
 
+.cell-leading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cell-thumbnail {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: #e5e7eb;
+}
+
+.cell-main-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cell-sub-text {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
 .rating {
   font-weight: 500;
   color: #059669;
@@ -238,6 +300,49 @@ input {
 
 .price {
   font-weight: 500;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.pagination-info {
+  padding-left: 4px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination-button {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  font-size: 13px;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.pagination-button-active {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.pagination-button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .loader-bar {

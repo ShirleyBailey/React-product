@@ -6,6 +6,7 @@ interface ProductTableProps {
   sortField: ProductSortField;
   sortOrder: SortOrder;
   onSortChange: (field: ProductSortField) => void;
+  onEdit: (product: Product) => void;
 }
 
 const getSortLabel = (active: boolean, order: SortOrder) => {
@@ -13,11 +14,18 @@ const getSortLabel = (active: boolean, order: SortOrder) => {
   return order === 'asc' ? '▲' : '▼';
 };
 
+const formatPrice = (price: number): string =>
+  new Intl.NumberFormat('ru-RU', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(price);
+
 export const ProductTable: React.FC<ProductTableProps> = ({
   products,
   sortField,
   sortOrder,
-  onSortChange
+  onSortChange,
+  onEdit
 }) => {
   return (
     <div className="table-wrapper">
@@ -27,7 +35,7 @@ export const ProductTable: React.FC<ProductTableProps> = ({
             <th className="table-cell-checkbox">
               <input type="checkbox" aria-label="Выбрать все товары" />
             </th>
-            <th>
+            <th className="table-cell-name">
               <button
                 type="button"
                 className="table-sort-button"
@@ -39,15 +47,15 @@ export const ProductTable: React.FC<ProductTableProps> = ({
                 </span>
               </button>
             </th>
-            <th>Вендор</th>
-            <th>Артикул</th>
+            <th className="table-cell-vendor">Вендор</th>
+            <th className="table-cell-sku">Артикул</th>
             <th>
               <button
                 type="button"
                 className="table-sort-button"
                 onClick={() => onSortChange('rating')}
               >
-                Рейтинг
+                Оценка
                 <span className="table-sort-indicator">
                   {getSortLabel(sortField === 'rating', sortOrder)}
                 </span>
@@ -72,24 +80,47 @@ export const ProductTable: React.FC<ProductTableProps> = ({
         </thead>
         <tbody>
           {products.map((product) => (
-            <tr key={product.id}>
+            <tr key={product.id} className="table-row">
               <td className="table-cell-checkbox">
-                <input type="checkbox" aria-label={`Выбрать товар ${product.title}`} />
+                <div className="cell-leading">
+                  <input type="checkbox" aria-label={`Выбрать товар ${product.title}`} />
+                  <div className="cell-thumbnail" />
+                </div>
               </td>
-              <td>{product.title}</td>
-              <td>{product.brand ?? '—'}</td>
-              <td>{product.sku ?? '—'}</td>
+              <td>
+                <div className="cell-main-text">{product.title}</div>
+                {product.category && <div className="cell-sub-text">{product.category}</div>}
+              </td>
+              <td>
+                <div className="cell-main-text">{product.brand ?? '—'}</div>
+              </td>
+              <td>
+                <div className="cell-main-text">{product.sku ?? '—'}</div>
+              </td>
               <td>
                 <span className={product.rating < 3 ? 'rating rating-low' : 'rating'}>
-                  {product.rating.toFixed(1)}
+                  {product.rating.toFixed(1)}/5
                 </span>
               </td>
               <td>
-                <span className="price">{product.price.toFixed(2)} $</span>
+                <span className="price">{formatPrice(product.price)} ₽</span>
               </td>
               <td className="table-cell-actions">
-                <button type="button" className="icon-button" aria-label="Действия с товаром">
-                  ⋮
+                <button
+                  type="button"
+                  className="icon-button icon-button-primary"
+                  aria-label="Редактировать товар"
+                  onClick={() => onEdit(product)}
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  className="icon-button icon-button-ghost"
+                  aria-label="Дополнительные действия"
+                  onClick={() => onEdit(product)}
+                >
+                  …
                 </button>
               </td>
             </tr>

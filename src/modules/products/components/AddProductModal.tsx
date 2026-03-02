@@ -2,16 +2,26 @@ import React, { FormEvent, useState } from 'react';
 import type { Product } from '../types';
 
 interface AddProductModalProps {
-  nextId: number;
+  mode: 'add' | 'edit';
+  nextId?: number;
+  initialProduct?: Product;
   onClose: () => void;
   onSubmit: (product: Product) => void;
 }
 
-export const AddProductModal: React.FC<AddProductModalProps> = ({ nextId, onClose, onSubmit }) => {
-  const [title, setTitle] = useState('');
-  const [price, setPrice] = useState('');
-  const [vendor, setVendor] = useState('');
-  const [sku, setSku] = useState('');
+export const AddProductModal: React.FC<AddProductModalProps> = ({
+  mode,
+  nextId,
+  initialProduct,
+  onClose,
+  onSubmit
+}) => {
+  const [title, setTitle] = useState(initialProduct?.title ?? '');
+  const [price, setPrice] = useState(
+    initialProduct ? String(initialProduct.price).replace('.', ',') : ''
+  );
+  const [vendor, setVendor] = useState(initialProduct?.brand ?? '');
+  const [sku, setSku] = useState(initialProduct?.sku ?? '');
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = (event: FormEvent) => {
@@ -30,23 +40,31 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ nextId, onClos
       return;
     }
 
+    const baseProduct: Product = initialProduct ?? {
+      id: nextId ?? Date.now(),
+      title: '',
+      price: parsedPrice,
+      rating: 5
+    };
+
     const newProduct: Product = {
-      id: nextId,
+      ...baseProduct,
       title: title.trim(),
       price: parsedPrice,
       brand: vendor.trim(),
-      sku: sku.trim(),
-      rating: 5
+      sku: sku.trim()
     };
 
     onSubmit(newProduct);
   };
 
+  const isEdit = mode === 'edit';
+
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true">
       <div className="modal">
         <header className="modal-header">
-          <h2>Добавить товар</h2>
+          <h2>{isEdit ? 'Редактировать товар' : 'Добавить товар'}</h2>
           <button type="button" className="icon-button" onClick={onClose} aria-label="Закрыть">
             ×
           </button>
@@ -70,7 +88,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ nextId, onClos
               step="0.01"
               value={price}
               onChange={(event) => setPrice(event.target.value)}
-              placeholder="0.00"
+              placeholder="0,00"
             />
           </div>
           <div className="form-field">
@@ -101,7 +119,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ nextId, onClos
               Отмена
             </button>
             <button type="submit" className="primary-button">
-              Добавить
+              {isEdit ? 'Сохранить' : 'Добавить'}
             </button>
           </footer>
         </form>

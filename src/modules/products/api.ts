@@ -1,6 +1,6 @@
 import type { Product } from './types';
 
-interface ProductsResponse {
+export interface ProductsResponse {
   products: Product[];
   total: number;
   skip: number;
@@ -9,12 +9,22 @@ interface ProductsResponse {
 
 const BASE_URL = 'https://dummyjson.com';
 
-export const fetchProducts = async (query: string): Promise<ProductsResponse> => {
-  const trimmed = query.trim();
+export interface FetchProductsParams {
+  query: string;
+  page: number;
+  pageSize: number;
+}
+
+export const fetchProducts = async (params: FetchProductsParams): Promise<ProductsResponse> => {
+  const trimmed = params.query.trim();
+  const skip = (params.page - 1) * params.pageSize;
+
   const url =
     trimmed.length > 0
-      ? `${BASE_URL}/products/search?q=${encodeURIComponent(trimmed)}&limit=20`
-      : `${BASE_URL}/products?limit=20`;
+      ? `${BASE_URL}/products/search?q=${encodeURIComponent(
+          trimmed
+        )}&limit=${params.pageSize}&skip=${skip}`
+      : `${BASE_URL}/products?limit=${params.pageSize}&skip=${skip}`;
 
   const response = await fetch(url);
   if (!response.ok) {
